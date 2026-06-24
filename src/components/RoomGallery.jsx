@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { rooms } from '../data';
 import { Maximize2, Users, Square } from 'lucide-react';
 
-export default function RoomGallery() {
+export default function RoomGallery({ onOpenBooking }) {
   const [filter, setFilter] = useState('All');
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [visibleCount, setVisibleCount] = useState(2);
@@ -139,7 +139,7 @@ export default function RoomGallery() {
                     >
                        Explore <Maximize2 size={14} />
                     </button>
-                    <button className="btn btn-outline" style={{ padding: '0.6rem 1.5rem' }}>
+                    <button onClick={() => onOpenBooking('room', { roomName: room.name, guests: room.capacity })} className="btn btn-outline" style={{ padding: '0.6rem 1.5rem' }}>
                       Reserve 
                     </button>
                   </div>
@@ -245,7 +245,7 @@ export default function RoomGallery() {
                 </div>
 
                 <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
-                  <button className="btn btn-primary" style={{ padding: '1.25rem 4rem', fontSize: '0.85rem' }}>Finalize Reservation</button>
+                  <button onClick={() => { onOpenBooking('room', { roomName: selectedRoom.name, guests: selectedRoom.capacity }); setSelectedRoom(null); }} className="btn btn-primary" style={{ padding: '1.25rem 4rem', fontSize: '0.85rem' }}>Finalize Reservation</button>
                 </div>
               </div>
             </motion.div>

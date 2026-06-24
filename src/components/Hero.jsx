@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Users } from 'lucide-react';
 
-export default function Hero() {
+// Helper dates computed at module load time (pure relative to render phase)
+const TODAY_DATE = new Date().toISOString().split('T')[0];
+const TOMORROW_DATE = new Date(new Date().getTime() + 86400000).toISOString().split('T')[0];
+
+export default function Hero({ onOpenBooking }) {
   // Helper variables for clean default dates
-  const today = new Date().toISOString().split('T')[0];
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  const today = TODAY_DATE;
+  const tomorrow = TOMORROW_DATE;
+  
+  const [arrival, setArrival] = useState(today);
+  const [departure, setDeparture] = useState(tomorrow);
+  const [guests, setGuests] = useState('1');
 
   return (
     <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -91,7 +99,9 @@ export default function Hero() {
               </label>
               <input 
                 type="date" 
-                defaultValue={today} 
+                value={arrival} 
+                onChange={(e) => setArrival(e.target.value)}
+                min={today}
                 style={{ width: '100%', border: 'none', background: 'transparent', color: 'var(--text-primary)', outline: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem' }} 
               />
             </div>
@@ -102,7 +112,9 @@ export default function Hero() {
               </label>
               <input 
                 type="date" 
-                defaultValue={tomorrow} 
+                value={departure} 
+                onChange={(e) => setDeparture(e.target.value)}
+                min={arrival || today}
                 style={{ width: '100%', border: 'none', background: 'transparent', color: 'var(--text-primary)', outline: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem' }} 
               />
             </div>
@@ -111,7 +123,12 @@ export default function Hero() {
               <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.5rem' }}>
                 Guests
               </label>
-              <select className="premium-input custom-select" style={{ width: '100%', border: 'none', background: 'transparent', color: 'var(--text-primary)', outline: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem', appearance: 'none' }}>
+              <select 
+                className="premium-input custom-select" 
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                style={{ width: '100%', border: 'none', background: 'transparent', color: 'var(--text-primary)', outline: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem', appearance: 'none' }}
+              >
                 <option value="1">1 Guest</option>
                 <option value="2">2 Guests</option>
                 <option value="3">3 Guests</option>
@@ -120,7 +137,11 @@ export default function Hero() {
             </div>
 
             <div style={{ flex: '0 0 auto', paddingLeft: '0.5rem' }}>
-              <button className="btn btn-primary" style={{ padding: '1.25rem 2.5rem', height: '100%' }}>
+              <button 
+                onClick={() => onOpenBooking('room', { checkIn: arrival, checkOut: departure, guests: parseInt(guests) })}
+                className="btn btn-primary" 
+                style={{ padding: '1.25rem 2.5rem', height: '100%' }}
+              >
                 Book Now
               </button>
             </div>

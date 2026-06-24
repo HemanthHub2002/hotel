@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Hotel } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar() {
+export default function Navbar({ onOpenBooking }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -73,7 +73,7 @@ export default function Navbar() {
           </nav>
 
           <div className="nav-actions flex-center" style={{ gap: '1.5rem' }}>
-            <button className="btn btn-primary" style={{ display: 'none', padding: '0.8rem 2rem' }}>Reserve</button>
+            <button onClick={() => onOpenBooking('room')} className="btn btn-primary" style={{ display: 'none', padding: '0.8rem 2rem' }}>Reserve</button>
             <button 
               onClick={() => setIsMobileMenuOpen(true)}
               style={{ color: 'var(--text-primary)' }}
@@ -140,7 +140,7 @@ export default function Navbar() {
             </ul>
             
             <div style={{ marginTop: '5rem' }}>
-              <button className="btn btn-primary" style={{ width: '100%', padding: '1.25rem' }}>Reserve Your Stay</button>
+              <button onClick={() => { setIsMobileMenuOpen(false); onOpenBooking('room'); }} className="btn btn-primary" style={{ width: '100%', padding: '1.25rem' }}>Reserve Your Stay</button>
             </div>
           </motion.div>
         )}

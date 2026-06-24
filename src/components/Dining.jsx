@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Dining() {
+export default function Dining({ onOpenBooking }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const menuItems = [
@@ -176,7 +176,7 @@ export default function Dining() {
                 </div>
 
                 <div style={{ textAlign: 'center', marginTop: '5rem', paddingTop: '3rem', borderTop: '1px solid var(--border-subtle)' }}>
-                  <button className="btn btn-outline" style={{ padding: '1.25rem 4rem' }}>Reserve a Table</button>
+                  <button onClick={() => onOpenBooking('dining')} className="btn btn-outline" style={{ padding: '1.25rem 4rem' }}>Reserve a Table</button>
                 </div>
               </div>
             </motion.div>

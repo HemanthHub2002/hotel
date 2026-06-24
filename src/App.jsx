@@ -1,21 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import RoomGallery from './components/RoomGallery';
 import Dining from './components/Dining';
 import Wellness from './components/Wellness';
 import Experiences from './components/Experiences';
+import BookingModal from './components/BookingModal';
 import './App.css';
 
 function App() {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingType, setBookingType] = useState('room');
+  const [bookingData, setBookingData] = useState({});
+
+  const openBookingModal = (type = 'room', data = {}) => {
+    setBookingType(type);
+    setBookingData(data);
+    setIsBookingOpen(true);
+  };
+
   return (
     <div style={{ backgroundColor: 'var(--bg-dark)', minHeight: '100vh', width: '100%' }}>
-      <Navbar />
-      <Hero />
-      <RoomGallery />
-      <Dining />
+      <Navbar onOpenBooking={openBookingModal} />
+      <Hero onOpenBooking={openBookingModal} />
+      <RoomGallery onOpenBooking={openBookingModal} />
+      <Dining onOpenBooking={openBookingModal} />
       <Wellness />
       <Experiences />
+
+      {isBookingOpen && (
+        <BookingModal 
+          isOpen={isBookingOpen} 
+          onClose={() => setIsBookingOpen(false)} 
+          initialType={bookingType} 
+          initialData={bookingData} 
+        />
+      )}
       
       {/* Light Theme Minimalist Footer */}
       <footer style={{ 
